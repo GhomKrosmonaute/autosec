@@ -20,3 +20,4 @@ google-services.json
 GoogleService-Info.plist
 .DS_Store
 *.tgz
+apps/mobile/build/

@@ -2,7 +2,8 @@ appId: app.autosec.desktop
 productName: Autosec
 # The default would come from the package name, whose @ and / are not valid in a file name.
 executableName: autosec
-artifactName: ${productName}-${version}-${os}-${arch}.${ext}
+# No version in the name: the website links to releases/latest/download/<name>.
+artifactName: ${productName}-${os}.${ext}
 directories: { output: dist, buildResources: build }
 files: [out/**, resources/**, package.json]
 extraResources:
@@ -20,8 +21,12 @@ nsis:
   # Program Files is not writable by other accounts, and the background service runs from there.
   perMachine: true
   oneClick: false
+afterPack: build/sign-mac.mjs
 mac:
-  target: [dmg]
+  # One download for Intel and Apple chips.
+  target: { target: dmg, arch: universal }
+  identity: null
+  hardenedRuntime: false
   category: public.app-category.utilities
   extendInfo:
     LSUIElement: true

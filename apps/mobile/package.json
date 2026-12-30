@@ -9,6 +9,7 @@
     "ios": "expo run:ios",
     "export:web": "expo export --platform web --output-dir dist",
     "export:native": "expo export --platform android --platform ios --output-dir dist-native",
+    "build:apk": "node build-apk.mjs",
     "typecheck": "tsc",
     "test": "vitest run"
   },
@@ -46,6 +47,7 @@
   },
   "devDependencies": {
     "@types/react": "catalog:",
+    "expo-build-properties": "~58.0.12",
     "typescript": "catalog:",
     "vitest": "catalog:"
   }

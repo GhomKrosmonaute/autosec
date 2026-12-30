@@ -73,7 +73,8 @@ jobs:
           pnpm pack --out relay.tgz
           npm publish ./relay.tgz
 
-  # Unsigned installers, kept as build artifacts. Signing needs certificates of your own.
+  # A v* tag builds everything people download, then publishes it as a GitHub release.
+  # File names carry no version: the website links to releases/latest/download/<name>.
   package:
     if: startsWith(github.ref, 'refs/tags/v')
     needs: check
@@ -87,7 +88,8 @@ jobs:
       - uses: pnpm/action-setup@v4
       - uses: actions/setup-node@v5
         with:
-          node-version: 24
+          # The standalone relay needs `node --build-sea`.
+          node-version: 26
           cache: pnpm
       - run: sudo apt-get update && sudo apt-get install -y rpm
         if: runner.os == 'Linux'
@@ -95,13 +97,59 @@ jobs:
       - run: pnpm package
         env:
           CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - run: pnpm --filter @ghom/autosec build:executable
       - uses: actions/upload-artifact@v4
         with:
           name: autosec-${{ runner.os }}
           path: |
-            apps/desktop/dist/*.exe
-            apps/desktop/dist/*.dmg
-            apps/desktop/dist/*.deb
-            apps/desktop/dist/*.rpm
-            apps/desktop/dist/*.AppImage
+            apps/desktop/dist/Autosec-*.exe
+            apps/desktop/dist/Autosec-*.dmg
+            apps/desktop/dist/Autosec-*.deb
+            apps/desktop/dist/Autosec-*.rpm
+            apps/desktop/dist/Autosec-*.AppImage
+            apps/relay/dist/bin/Autosec-relais-*
           if-no-files-found: error
+
+  android:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: check
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - uses: actions/setup-java@v5
+        with:
+          distribution: temurin
+          java-version: 21
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm --filter @autosec/mobile build:apk
+        env:
+          CI: "1"
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: autosec-android
+          path: apps/mobile/build/Autosec-android.apk
+          if-no-files-found: error
+
+  release:
+    needs: [package, android]
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/download-artifact@v5
+        with:
+          path: files
+          merge-multiple: true
+      - run: |
+          find files -type f -exec mv -t . {} +
+          sha256sum Autosec-* > SHA256SUMS.txt
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --generate-notes Autosec-* SHA256SUMS.txt
+        env:
+          GH_TOKEN: ${{ github.token }}
