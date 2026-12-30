@@ -1,0 +1,54 @@
+{
+  "name": "autosec-relay",
+  "version": "0.1.0",
+  "description": "Relais auto-hébergé d'Autosec : transmet les alertes chiffrées de votre PC à votre téléphone.",
+  "license": "UNLICENSED",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/GhomKrosmonaute/autosec.git",
+    "directory": "apps/relay"
+  },
+  "type": "module",
+  "engines": {
+    "node": ">=24"
+  },
+  "bin": {
+    "autosec-relay": "dist/cli.js"
+  },
+  "files": [
+    "dist/cli.js"
+  ],
+  "exports": {
+    "./server": "./src/server.ts"
+  },
+  "publishConfig": {
+    "access": "public",
+    "exports": {
+      "./package.json": "./package.json"
+    }
+  },
+  "scripts": {
+    "dev": "tsx watch src/main.ts",
+    "build": "esbuild src/main.ts --bundle --platform=node --format=esm --target=node24 --outfile=dist/main.js --banner:js=\"import{createRequire}from'node:module';const require=createRequire(import.meta.url);\"",
+    "start": "node dist/main.js",
+    "typecheck": "tsc",
+    "test": "vitest run",
+    "prepack": "esbuild src/main.ts --bundle --platform=node --format=esm --target=node24 --outfile=dist/cli.js --external:@fastify/rate-limit --external:@fastify/websocket --external:fastify --external:ws --external:zod"
+  },
+  "dependencies": {
+    "@fastify/rate-limit": "^11.3.1",
+    "@fastify/websocket": "^11.3.8",
+    "fastify": "^5.12.10",
+    "ws": "catalog:",
+    "zod": "catalog:"
+  },
+  "devDependencies": {
+    "@autosec/protocol": "workspace:*",
+    "@types/node": "catalog:",
+    "@types/ws": "catalog:",
+    "esbuild": "catalog:",
+    "tsx": "catalog:",
+    "typescript": "catalog:",
+    "vitest": "catalog:"
+  }
+}

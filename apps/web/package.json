@@ -1,0 +1,26 @@
+{
+  "name": "@autosec/web",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "next dev --port 3100",
+    "build": "next build",
+    "typecheck": "tsc"
+  },
+  "dependencies": {
+    "@autosec/protocol": "workspace:*",
+    "@autosec/theme": "workspace:*",
+    "@fontsource-variable/atkinson-hyperlegible-next": "^6.0.0",
+    "@fontsource-variable/familjen-grotesk": "^6.0.0",
+    "next": "^16.5.3",
+    "react": "catalog:",
+    "react-dom": "catalog:"
+  },
+  "devDependencies": {
+    "@types/node": "catalog:",
+    "@types/react": "catalog:",
+    "@types/react-dom": "catalog:",
+    "typescript": "catalog:"
+  }
+}

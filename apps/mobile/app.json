@@ -1,0 +1,40 @@
+{
+  "expo": {
+    "name": "Autosec",
+    "slug": "autosec",
+    "version": "0.1.0",
+    "scheme": "autosec",
+    "orientation": "portrait",
+    "userInterfaceStyle": "light",
+    "icon": "./assets/icon.png",
+    "ios": {
+      "bundleIdentifier": "app.autosec.mobile",
+      "supportsTablet": true,
+      "infoPlist": {
+        "NSAppTransportSecurity": { "NSAllowsLocalNetworking": true },
+        "NSLocalNetworkUsageDescription": "Pour joindre votre relais quand il est chez vous."
+      }
+    },
+    "android": {
+      "package": "app.autosec.mobile",
+      "adaptiveIcon": { "foregroundImage": "./assets/adaptive.png", "backgroundColor": "#2B3FE0" }
+    },
+    "web": { "bundler": "metro", "output": "single" },
+    "plugins": [
+      "expo-router",
+      "expo-secure-store",
+      "expo-font",
+      "expo-sharing",
+      [
+        "expo-splash-screen",
+        { "image": "./assets/adaptive.png", "backgroundColor": "#2B3FE0", "imageWidth": 220 }
+      ],
+      [
+        "expo-camera",
+        { "cameraPermission": "Pour scanner le code affiché par votre PC.", "recordAudioAndroid": false }
+      ],
+      ["expo-local-authentication", { "faceIDPermission": "Pour que vous seul puissiez ouvrir Autosec." }],
+      ["expo-notifications", { "icon": "./assets/notification.png", "color": "#2B3FE0" }]
+    ]
+  }
+}

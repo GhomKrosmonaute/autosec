@@ -1,0 +1,868 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font: 1.125rem / 1.55 var(--font-body);
+  color: var(--ink);
+  background: var(--panel);
+  -webkit-font-smoothing: antialiased;
+}
+h1,
+h2,
+dt,
+.brand,
+.dare,
+.clock {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+h1,
+h2 {
+  text-wrap: balance;
+  line-height: 1.02;
+}
+h1 {
+  font-size: clamp(2.5rem, 4.7vw, 4.4rem);
+}
+h2 {
+  font-size: clamp(2.1rem, 4.2vw, 3.6rem);
+}
+p,
+dd {
+  text-wrap: pretty;
+}
+a {
+  color: inherit;
+}
+:focus-visible {
+  outline: 3px solid var(--cobalt);
+  outline-offset: 3px;
+  border-radius: 4px;
+}
+main > section,
+footer,
+.bar,
+.hero-grid {
+  padding-inline: max(1.25rem, calc((100vw - 76rem) / 2));
+}
+main > section {
+  padding-block: clamp(4.5rem, 10vw, 8.5rem);
+  scroll-margin-top: 0;
+}
+
+/* Hero: the room is asleep until somebody turns the PC on. */
+.hero {
+  --room: var(--ink);
+  --text: #fff;
+  --soft: #b9c0e6;
+  --edge: #4c527a;
+  background: var(--room);
+  color: var(--text);
+  transition:
+    background-color 0.5s,
+    color 0.5s;
+  overflow: hidden;
+}
+.hero.lit {
+  --room: var(--steel);
+  --text: var(--ink);
+  --soft: var(--ink-soft);
+  --edge: var(--steel-deep);
+}
+.hero :focus-visible {
+  outline-color: var(--led);
+}
+.hero.lit :focus-visible {
+  outline-color: var(--cobalt);
+}
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: 0.4rem 1.6rem;
+  padding-block: 1.4rem;
+}
+.bar a {
+  text-decoration: none;
+  padding-block: 0.3rem;
+}
+.bar a:hover {
+  text-decoration: underline;
+  text-underline-offset: 0.3em;
+}
+.brand {
+  font-size: 1.45rem;
+  margin-right: auto;
+}
+.hero-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+  grid-template-areas: "pitch stage" "pitch tamper";
+  gap: 1.6rem 3.5rem;
+  align-items: center;
+  padding-block: 1rem 3rem;
+}
+.pitch {
+  grid-area: pitch;
+}
+.pitch p {
+  margin: 1.6rem 0 2rem;
+  font-size: 1.25rem;
+  color: var(--soft);
+  max-width: 34rem;
+  transition: color 0.5s;
+}
+.cta {
+  display: inline-block;
+  padding: 0.85rem 1.5rem;
+  border-radius: 8px;
+  background: var(--cobalt);
+  color: #fff;
+  font-weight: 650;
+  text-decoration: none;
+}
+.hero:not(.lit) .cta,
+footer .cta {
+  background: var(--led);
+  color: var(--ink);
+}
+.cta:hover {
+  filter: brightness(1.08);
+}
+
+.stage {
+  grid-area: stage;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 13.5rem;
+  gap: 1.2rem;
+  align-items: end;
+}
+.room {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+.room * {
+  transition:
+    fill 0.4s,
+    stroke 0.4s;
+}
+.hot {
+  cursor: pointer;
+}
+.desk {
+  fill: #4a5196;
+}
+.lit .desk {
+  fill: #a9b6c6;
+}
+.socket {
+  fill: #8f97cc;
+}
+.lit .socket {
+  fill: #fff;
+}
+.hole {
+  fill: var(--ink);
+}
+.cable {
+  fill: none;
+  stroke: #a3aada;
+  stroke-width: 7;
+  stroke-linecap: round;
+}
+.lit .cable {
+  stroke: var(--ink);
+}
+.plug {
+  fill: #dfe3fb;
+}
+.lit .plug {
+  fill: var(--ink);
+}
+.foot {
+  fill: #6b72a6;
+}
+.lit .foot {
+  fill: var(--ink);
+}
+.case {
+  fill: #5a62ad;
+}
+.lit .case {
+  fill: var(--panel);
+}
+.inside {
+  fill: #262c66;
+}
+.lit .inside {
+  fill: #c6d0dc;
+}
+.fan {
+  fill: #444b94;
+}
+.lit .fan {
+  fill: var(--led);
+}
+.blades {
+  stroke: #262c66;
+  stroke-width: 5;
+  stroke-linecap: round;
+  transform-origin: 244px 190px;
+}
+.lit .blades {
+  stroke: var(--panel);
+  animation: spin 0.9s linear infinite;
+}
+.ram,
+.slot,
+.drive {
+  fill: #444b94;
+}
+.lit .ram,
+.lit .slot,
+.lit .drive {
+  fill: #8796a9;
+}
+.gpu {
+  transition: transform 0.6s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.gpu .card {
+  fill: #7f88d2;
+}
+.gpu circle {
+  fill: #3b4185;
+}
+.lit .gpu .card {
+  fill: var(--ink);
+}
+.lit .gpu circle {
+  fill: #8796a9;
+}
+.gpu.out {
+  transform: translate(166px, 166px);
+}
+.power {
+  fill: #262c66;
+}
+.lit .power {
+  fill: var(--led);
+}
+.halo {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.5;
+  opacity: 0.15;
+}
+.lit .halo {
+  stroke: none;
+}
+.hero:not(.lit) .halo {
+  animation: breathe 2.4s ease-in-out infinite;
+}
+.glyph {
+  fill: none;
+  stroke: #b9c0e6;
+  stroke-width: 3;
+  stroke-linecap: round;
+}
+.lit .glyph {
+  stroke: var(--ink);
+}
+.port {
+  fill: #14183d;
+}
+.lit .port {
+  fill: var(--ink-soft);
+}
+.stick {
+  transform: translate(0, -74.5px) rotate(90deg);
+  transform-origin: 288px 137px;
+  transition: transform 0.5s cubic-bezier(0.3, 0.8, 0.3, 1);
+}
+.stick.in {
+  transform: translate(0, -8px);
+}
+.stick.in .tip {
+  opacity: 0;
+}
+.stick .tip {
+  fill: #b9c4d2;
+}
+.stick .body {
+  fill: #35b58c;
+}
+.stick .collar {
+  fill: #8088b8;
+}
+.stick.in .collar {
+  fill: #14183d;
+}
+@keyframes spin {
+  to {
+    transform: rotate(1turn);
+  }
+}
+@keyframes breathe {
+  50% {
+    opacity: 0.8;
+  }
+}
+
+.phone {
+  height: 27rem;
+  overflow: hidden;
+  padding: 1.1rem 0.7rem 0.9rem;
+  border: 7px solid #070a24;
+  border-radius: 2rem;
+  background: var(--cobalt);
+  color: #fff;
+}
+.clock {
+  font-size: 3.2rem;
+  line-height: 1;
+  text-align: center;
+  margin: 0.5rem 0 1.2rem;
+}
+.quiet {
+  text-align: center;
+}
+.phone ul {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 0.45rem;
+}
+.phone li {
+  padding: 0.6rem 0.75rem;
+  border-radius: 0.8rem;
+  background: #fff;
+  color: var(--ink);
+  font-size: 0.92rem;
+  line-height: 1.3;
+  animation: ring 0.45s;
+}
+.phone li:nth-child(4) {
+  display: none;
+}
+.phone strong {
+  display: block;
+  color: var(--alarm);
+}
+@keyframes ring {
+  0% {
+    transform: translateY(-0.8rem);
+    opacity: 0;
+  }
+  45% {
+    transform: translateX(5px);
+    opacity: 1;
+  }
+  65% {
+    transform: translateX(-4px);
+  }
+  85% {
+    transform: translateX(2px);
+  }
+}
+
+.tamper {
+  grid-area: tamper;
+  align-self: start;
+}
+.dare {
+  font-size: 1.35rem;
+}
+.buttons {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.55rem;
+  margin-top: 0.8rem;
+}
+.tamper button {
+  font: inherit;
+  font-size: 1rem;
+  min-height: 2.8rem;
+  padding: 0.4rem 1rem;
+  border: 1.5px solid var(--edge);
+  border-radius: 8px;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+.tamper button:hover {
+  background: var(--text);
+  color: var(--room);
+  border-color: var(--text);
+}
+.hint {
+  min-height: 1.6em;
+  margin-top: 0.8rem;
+  color: var(--soft);
+  font-size: 1rem;
+}
+
+/* What it notices: a reading list, two entries across. */
+.watched {
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 3rem;
+}
+.watched dl {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 2.6rem 3rem;
+}
+dt {
+  font-size: 1.45rem;
+  line-height: 1.2;
+  margin-bottom: 0.4rem;
+}
+dd {
+  margin: 0;
+  color: var(--ink-soft);
+}
+
+.example {
+  display: table;
+  margin-top: 0.8rem;
+  padding: 0.4rem 0.8rem;
+  border-radius: 0.7rem;
+  background: var(--alarm-soft);
+  color: #8d1610;
+  font-weight: 600;
+  font-size: 1rem;
+}
+
+.habits {
+  background: var(--cobalt-soft);
+}
+.intro {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  align-items: end;
+  margin-bottom: 3.5rem;
+}
+.week {
+  display: grid;
+  grid-template-columns: minmax(0, 8fr) minmax(0, 4fr);
+  gap: 3rem;
+  align-items: center;
+}
+.grid {
+  display: grid;
+  gap: 4px;
+}
+.day {
+  display: grid;
+  grid-template-columns: 5.5rem repeat(24, minmax(0, 1fr));
+  gap: 4px;
+  align-items: center;
+  font-size: 1rem;
+}
+.day i {
+  height: 2.1rem;
+  border-radius: 3px;
+  background: #fff;
+}
+.day i[data-level="1"] {
+  background: #a9b4f5;
+}
+.day i[data-level="2"] {
+  background: #6676ea;
+}
+.day i[data-level="3"] {
+  background: var(--cobalt);
+}
+.day i[data-now] {
+  outline: 3px solid var(--ink);
+  outline-offset: 1px;
+  z-index: 1;
+}
+.day i[data-now="strange"] {
+  background: var(--alarm);
+  outline-color: var(--alarm);
+}
+.hours b {
+  grid-column: span 6;
+  font-weight: 400;
+  font-size: 0.95rem;
+}
+.ask label {
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 1.5rem;
+  line-height: 1.2;
+}
+.ask output {
+  white-space: nowrap;
+}
+.ask input {
+  width: 100%;
+  height: 2.75rem;
+  margin: 0.6rem 0;
+  accent-color: var(--cobalt);
+}
+.verdict {
+  padding: 1rem 1.2rem;
+  border-radius: 8px;
+  background: #fff;
+  min-height: 10rem;
+}
+.verdict strong {
+  display: block;
+  color: var(--safe);
+}
+.verdict.strange strong {
+  color: var(--alarm);
+}
+
+.act {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+.act dl {
+  display: grid;
+  gap: 1.4rem;
+  margin-top: 2.4rem;
+}
+.act dt {
+  margin-bottom: 0.1rem;
+}
+.takeover {
+  margin: 0;
+}
+.display {
+  aspect-ratio: 16 / 10;
+  display: grid;
+  place-items: center;
+  padding: 8%;
+  background: var(--alarm);
+  color: #fff;
+  border: 14px solid var(--ink);
+  border-radius: 12px;
+}
+.display p {
+  font: 700 clamp(1.5rem, 2.6vw, 2.3rem) / 1.15 var(--font-display);
+  text-align: center;
+  text-wrap: balance;
+}
+figcaption {
+  margin-top: 0.8rem;
+  color: var(--ink-soft);
+}
+
+.privacy {
+  background: var(--ink);
+  color: #fff;
+}
+.privacy p {
+  max-width: 42rem;
+}
+.privacy .intro p {
+  font-size: 1.3rem;
+}
+.views {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-bottom: 3rem;
+}
+.views figure {
+  margin: 0;
+}
+.views figcaption {
+  margin: 0 0 0.5rem;
+  color: #b9c0e6;
+}
+.views p {
+  font: 700 clamp(1.4rem, 2.4vw, 2rem) / 1.25 var(--font-display);
+}
+.views .cipher {
+  overflow-wrap: anywhere;
+  color: #a3aada;
+  font:
+    1.0625rem / 1.5 ui-monospace,
+    monospace;
+}
+.privacy .never {
+  margin-top: 2rem;
+  font-size: 1.3rem;
+  font-weight: 650;
+  color: var(--led);
+}
+
+.support h2,
+.faq h2 {
+  margin-bottom: 2.4rem;
+}
+.scroll {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  min-width: 40rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+th,
+td {
+  padding: 0.9rem 1rem 0.9rem 0;
+  vertical-align: top;
+}
+thead th {
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+}
+tbody th {
+  font-weight: 400;
+  width: 38%;
+}
+tbody tr {
+  border-top: 1px solid var(--steel-deep);
+}
+.support > p {
+  margin-top: 1.6rem;
+  max-width: 42rem;
+  color: var(--ink-soft);
+}
+
+.faq {
+  background: var(--steel);
+  display: grid;
+  grid-template-columns: minmax(0, 4fr) minmax(0, 8fr);
+  gap: 3rem;
+}
+summary {
+  font: 700 1.35rem / 1.3 var(--font-display);
+  padding: 1rem 0;
+  cursor: pointer;
+}
+details + details {
+  border-top: 1px solid var(--steel-deep);
+}
+details p {
+  padding-bottom: 1.4rem;
+  max-width: 40rem;
+}
+
+footer {
+  background: var(--cobalt);
+  color: #fff;
+  padding-block: clamp(4.5rem, 10vw, 8rem) 3rem;
+  box-sizing: border-box;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+/* The auto margins centre the steps and keep the last line at the bottom of the screen. */
+footer h2 {
+  margin-top: auto;
+}
+footer :focus-visible {
+  outline-color: var(--led);
+}
+footer ol {
+  width: 100%;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 3rem;
+  margin: 3rem 0;
+  padding: 0;
+  list-style: none;
+  counter-reset: step;
+}
+footer li {
+  counter-increment: step;
+}
+footer li::before {
+  content: counter(step);
+  display: block;
+  font: 700 3rem / 1 var(--font-display);
+  color: var(--led);
+  margin-bottom: 0.8rem;
+}
+footer li strong {
+  display: block;
+  font: 700 1.35rem / 1.25 var(--font-display);
+  margin-bottom: 0.3rem;
+}
+footer code {
+  display: table;
+  margin-top: 0.7rem;
+  padding: 0.5rem 0.9rem;
+  border-radius: 6px;
+  background: var(--ink);
+  font:
+    1rem / 1.4 ui-monospace,
+    monospace;
+}
+.small {
+  margin-top: auto;
+  padding-top: 4rem;
+  font-size: 1rem;
+}
+
+@media (max-width: 60rem) {
+  .hero-grid {
+    grid-template-columns: minmax(0, 1fr);
+    grid-template-areas: "pitch" "stage" "tamper";
+    row-gap: 2rem;
+  }
+  .takeover {
+    max-width: 36rem;
+  }
+  .watched,
+  .intro,
+  .week,
+  .act,
+  .faq,
+  .views {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+  .verdict {
+    min-height: 0;
+  }
+}
+@media (max-width: 40rem) {
+  .bar a:not(.brand, :last-child) {
+    display: none;
+  }
+  .pitch p {
+    font-size: 1.125rem;
+  }
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .room {
+    max-width: 22rem;
+    margin-inline: auto;
+  }
+  .phone {
+    order: -1;
+    height: auto;
+    padding: 0.9rem;
+    border-radius: 1.4rem;
+    box-shadow: none;
+    display: grid;
+    grid-template-columns: auto 1fr;
+    gap: 1rem;
+    align-items: center;
+    min-height: 6.4rem;
+  }
+  .phone .clock {
+    font-size: 2.1rem;
+    margin: 0;
+  }
+  .phone li:nth-child(n + 3) {
+    display: none;
+  }
+  .watched dl,
+  footer ol {
+    grid-template-columns: 1fr;
+    gap: 1.8rem;
+  }
+  .day {
+    grid-template-columns: 2.2rem repeat(24, minmax(0, 1fr));
+    gap: 2px;
+  }
+  .grid {
+    gap: 2px;
+  }
+  .day span {
+    font-size: 0.9rem;
+  }
+  .day .rest {
+    display: none;
+  }
+  .day i {
+    height: 1.7rem;
+    border-radius: 2px;
+  }
+  table {
+    min-width: 0;
+  }
+  thead {
+    display: none;
+  }
+  table,
+  tbody {
+    display: block;
+  }
+  tbody tr {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.2rem 0.8rem;
+    padding-block: 1rem;
+  }
+  tbody th {
+    grid-column: 1 / -1;
+    width: auto;
+    font-weight: 650;
+  }
+  th,
+  td {
+    padding: 0;
+  }
+  td::before {
+    content: attr(data-os);
+    display: block;
+    color: var(--ink-soft);
+    font-size: 0.95rem;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation: none !important;
+    transition: none !important;
+  }
+}
+
+@media (min-width: 40.01rem) and (max-width: 60rem) {
+  h1 {
+    font-size: 3.3rem;
+  }
+}
+
+/* On a phone the card keeps one size and shows the latest alert, so the drawing never moves. */
+@media (max-width: 40rem) {
+  .room {
+    max-width: 17rem;
+  }
+  .phone {
+    display: grid;
+    align-content: center;
+    justify-items: center;
+    height: 9.5rem;
+    text-align: center;
+  }
+  .phone p {
+    margin-inline: 0;
+    padding-inline: 0;
+  }
+  .phone ul:empty {
+    display: none;
+  }
+  .phone li {
+    text-align: left;
+  }
+  .phone li:nth-child(n + 2) {
+    display: none;
+  }
+}

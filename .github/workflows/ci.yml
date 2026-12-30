@@ -1,0 +1,107 @@
+name: CI
+on:
+  push:
+    branches: [main]
+    tags: ["v*"]
+  pull_request:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ${{ github.workflow }}-${{ github.ref }}
+  # A push to main may be publishing: let it finish.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+jobs:
+  check:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm lint
+        if: runner.os == 'Linux'
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm build
+
+  # Publishes the relay when its version is not on npm yet. npm trusts this workflow (OIDC), so there is no token to store.
+  npm:
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    needs: check
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+          registry-url: https://registry.npmjs.org
+      - id: version
+        working-directory: apps/relay
+        run: |
+          version=$(node -p "require('./package.json').version")
+          status=$(curl -s -o published.json -w '%{http_code}' https://registry.npmjs.org/autosec-relay)
+          if [ "$status" = 404 ]; then
+            echo "::warning::autosec-relay is not on npm yet: the first version has to be published by hand (see README)."
+          elif [ "$status" != 200 ]; then
+            echo "::error::npm answered $status"; exit 1
+          elif jq -e --arg v "$version" '.versions | has($v)' published.json > /dev/null; then
+            echo "$version is already published."
+          else
+            echo "publish=true" >> "$GITHUB_OUTPUT"
+          fi
+          rm -f published.json
+      - if: steps.version.outputs.publish
+        run: pnpm install --frozen-lockfile
+      - if: steps.version.outputs.publish
+        working-directory: apps/relay
+        run: |
+          pnpm pack --out relay.tgz
+          npm publish ./relay.tgz
+
+  # Unsigned installers, kept as build artifacts. Signing needs certificates of your own.
+  package:
+    if: startsWith(github.ref, 'refs/tags/v')
+    needs: check
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v5
+      - uses: pnpm/action-setup@v4
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 24
+          cache: pnpm
+      - run: sudo apt-get update && sudo apt-get install -y rpm
+        if: runner.os == 'Linux'
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm package
+        env:
+          CSC_IDENTITY_AUTO_DISCOVERY: "false"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: autosec-${{ runner.os }}
+          path: |
+            apps/desktop/dist/*.exe
+            apps/desktop/dist/*.dmg
+            apps/desktop/dist/*.deb
+            apps/desktop/dist/*.rpm
+            apps/desktop/dist/*.AppImage
+          if-no-files-found: error

@@ -1,0 +1,18 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Message du propriétaire</title>
+    <style>
+      body { margin: 0; min-height: 100vh; display: grid; place-content: center; justify-items: start; gap: 40px; padding: 8vw; box-sizing: border-box; background: #14183d; color: #fff; font: 600 clamp(28px, 4.5vw, 72px) / 1.2 "Familjen Grotesk Variable", system-ui, sans-serif; }
+      p { margin: 0; max-width: 24ch; text-wrap: balance; white-space: pre-wrap; overflow-wrap: anywhere; }
+      button { font: 600 18px "Familjen Grotesk Variable", system-ui, sans-serif; padding: 12px 20px; border: 2px solid #fff; border-radius: 6px; background: none; color: #fff; }
+      button:focus-visible { outline: 3px solid #ffb224; outline-offset: 3px; }
+    </style>
+  </head>
+  <body>
+    <p id="text"></p>
+    <button type="button" id="close">Fermer</button>
+    <script type="module" src="./src/message.ts"></script>
+  </body>
+</html>

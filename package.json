@@ -1,0 +1,26 @@
+{
+  "name": "autosec",
+  "private": true,
+  "packageManager": "pnpm@10.33.2",
+  "engines": {
+    "node": ">=24"
+  },
+  "scripts": {
+    "dev": "turbo run dev --filter=autosec-relay --filter=@autosec/desktop --filter=@autosec/web",
+    "dev:relay": "turbo run dev --filter=autosec-relay",
+    "dev:desktop": "turbo run dev --filter=@autosec/desktop",
+    "dev:mobile": "pnpm --filter @autosec/mobile start",
+    "dev:web": "turbo run dev --filter=@autosec/web",
+    "build": "turbo run build",
+    "typecheck": "turbo run typecheck",
+    "test": "turbo run test",
+    "package": "pnpm --filter @autosec/desktop run package",
+    "lint": "biome check .",
+    "format": "biome check --write ."
+  },
+  "devDependencies": {
+    "@biomejs/biome": "2.6.12",
+    "turbo": "2.11.17",
+    "typescript": "~6.0.3"
+  }
+}

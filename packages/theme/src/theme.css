@@ -1,0 +1,17 @@
+:root {
+  --ink: #14183d;
+  --ink-soft: #4c527a;
+  --cobalt: #2b3fe0;
+  --cobalt-soft: #d5dbfb;
+  --steel: #dde4ec;
+  --steel-deep: #b9c4d2;
+  --panel: #f5f8fb;
+  --alarm: #d92c20;
+  --alarm-soft: #fbddda;
+  --led: #ffb224;
+  --led-soft: #ffefc9;
+  --safe: #14785a;
+  --safe-soft: #cfebdf;
+  --font-display: "Familjen Grotesk Variable", system-ui, sans-serif;
+  --font-body: "Atkinson Hyperlegible Next Variable", system-ui, sans-serif;
+}

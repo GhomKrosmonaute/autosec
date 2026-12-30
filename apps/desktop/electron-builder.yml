@@ -1,0 +1,28 @@
+appId: app.autosec.desktop
+productName: Autosec
+# The default would come from the package name, whose @ and / are not valid in a file name.
+executableName: autosec
+artifactName: ${productName}-${version}-${os}-${arch}.${ext}
+directories: { output: dist, buildResources: build }
+files: [out/**, resources/**, package.json]
+extraResources:
+  - { from: ../../packages/agent/dist/sentinel.mjs, to: sentinel.mjs }
+asarUnpack: [resources/**]
+linux:
+  target: [deb, rpm, AppImage]
+  category: Utility
+  icon: build/icons
+  syncDesktopName: true
+  maintainer: Autosec
+win:
+  target: nsis
+nsis:
+  # Program Files is not writable by other accounts, and the background service runs from there.
+  perMachine: true
+  oneClick: false
+mac:
+  target: [dmg]
+  category: public.app-category.utilities
+  extendInfo:
+    LSUIElement: true
+    NSCameraUsageDescription: Autosec prend une photo quand quelqu'un touche à votre Mac pendant votre absence.

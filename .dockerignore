@@ -1,0 +1,8 @@
+**/node_modules
+**/dist
+**/out
+**/.next
+**/.expo
+**/data
+**/.env
+.git
