@@ -54,7 +54,7 @@ pnpm install
 pnpm package
 ```
 
-L'installateur arrive dans `apps/desktop/dist` : `.exe`, `.dmg`, ou `.deb`, `.rpm` et `.AppImage`. Il n'est pas signé, donc Windows et macOS afficheront un avertissement. Sous Linux, l'AppImage est créée en premier et fonctionne partout. Le `.deb` et le `.rpm` demandent en plus `libcrypt.so.1` (sur Fedora : `sudo dnf install libxcrypt-compat`), et le `.rpm` demande `rpmbuild`. S'ils manquent, la commande se termine par une erreur, mais l'AppImage est utilisable.
+L'installateur arrive dans `apps/desktop/dist` : `.exe`, `.dmg`, ou `.deb`, `.rpm` et `.AppImage`. Il n'est pas signé, donc Windows et macOS afficheront un avertissement. Sous Linux, l'AppImage est créée en premier, sans outil supplémentaire. Le `.deb` et le `.rpm` demandent en plus `libcrypt.so.1` (sur Fedora : `sudo dnf install libxcrypt-compat`), et le `.rpm` demande `rpmbuild`. S'ils manquent, la commande se termine par une erreur, mais l'AppImage est utilisable.
 
 Au premier lancement, indiquez l'adresse du relais. Le téléphone doit pouvoir la joindre : jamais `localhost`.
 
