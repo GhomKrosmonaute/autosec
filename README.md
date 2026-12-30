@@ -12,25 +12,25 @@ Votre PC prévient votre téléphone quand quelqu'un l'allume, ouvre une session
 | `packages/protocol` | Messages, chiffrement, catalogue des événements                                              |
 | `packages/theme`    | Couleurs et polices communes                                                                 |
 
-## Démarrer
+## Installer
 
-Il faut Node 24 ou plus et pnpm 10.
+Il faut trois choses : un relais, l'application du PC et celle du téléphone. Autosec est en bêta : seul le relais est publié prêt à l'emploi, les deux applications se fabriquent depuis ce dépôt.
+
+### 1. Le relais
+
+Sur une machine toujours allumée, autre que le PC surveillé, avec Node 24 ou plus :
 
 ```sh
-pnpm install
-pnpm dev:relay      # relais, port 8787
-pnpm dev:desktop    # application du PC
-pnpm dev:mobile     # application du téléphone
-pnpm dev:web        # site, http://localhost:3100
+npx @ghom/autosec
 ```
 
-Au premier lancement, l'application du PC demande l'adresse du relais. Le téléphone doit pouvoir la joindre : prenez l'adresse du PC sur votre réseau, pas `localhost`. Scannez ensuite le QR code avec le téléphone.
+Il écoute sur le port 8787 et garde sa base dans `./data`. Pour recevoir des alertes hors de chez vous, donnez-lui une adresse publique en HTTPS, derrière un proxy (Caddy, nginx, Traefik…), et mettez `TRUST_PROXY=true`.
 
-Pour recevoir des alertes quand le PC est loin de chez vous, le relais doit tourner ailleurs que sur le PC surveillé, derrière HTTPS :
+Avec Docker, depuis une copie de ce dépôt :
 
 ```sh
 docker build -f apps/relay/Dockerfile -t autosec-relay .
-docker run -d -p 8787:8787 -v autosec:/data autosec-relay
+docker run -d --restart unless-stopped -p 8787:8787 -v autosec:/data autosec-relay
 ```
 
 | Variable du relais      | Défaut                | Effet                                                                         |
@@ -43,18 +43,52 @@ docker run -d -p 8787:8787 -v autosec:/data autosec-relay
 | `NTFY_URL`              | `https://ntfy.sh`     | Serveur ntfy                                                                  |
 | `EXPO_ACCESS_TOKEN`     | aucun                 | Jeton Expo, si votre projet l'exige                                           |
 
-Le relais existe aussi en paquet npm : `npx @ghom/autosec`.
+### 2. L'application du PC
+
+Avec Node 24 ou plus et pnpm 10, sur le système du PC à surveiller :
+
+```sh
+git clone https://github.com/GhomKrosmonaute/autosec.git
+cd autosec
+pnpm install
+pnpm package
+```
+
+L'installateur arrive dans `apps/desktop/dist` : `.exe`, `.dmg`, ou `.deb`, `.rpm` et `.AppImage`. Il n'est pas signé, donc Windows et macOS afficheront un avertissement. Sous Linux, l'AppImage est créée en premier et fonctionne partout. Le `.deb` et le `.rpm` demandent en plus `libcrypt.so.1` (sur Fedora : `sudo dnf install libxcrypt-compat`), et le `.rpm` demande `rpmbuild`. S'ils manquent, la commande se termine par une erreur, mais l'AppImage est utilisable.
+
+Au premier lancement, indiquez l'adresse du relais. Le téléphone doit pouvoir la joindre : jamais `localhost`.
+
+### 3. L'application du téléphone
+
+Téléphone branché en USB, débogage activé, dans le même dossier :
+
+```sh
+pnpm --filter @autosec/mobile android   # avec Android Studio
+pnpm --filter @autosec/mobile ios       # sur un Mac, avec Xcode
+```
+
+### 4. Relier les deux
+
+Scannez avec le téléphone le QR code affiché par le PC, puis activez la surveillance : à la main, selon un horaire ou au verrouillage de l'écran. Pour surveiller aussi avant l'ouverture de session, installez le service de veille depuis les réglages du PC.
 
 ### Notifications
 
 - **ntfy** : renseignez un sujet dans les réglages du téléphone. Aucun compte requis.
 - **Expo** : demande une version compilée (`pnpm --filter @autosec/mobile android` ou `ios`), un `projectId` EAS et, sur Android, une configuration Firebase. Expo Go ne suffit pas.
 
-### Installateurs
+## Développer
 
-`pnpm package` crée l'installateur du système courant dans `apps/desktop/dist` : `.exe`, `.dmg`, ou `.deb`, `.rpm` et `.AppImage`. Ils ne sont pas signés, donc Windows et macOS afficheront un avertissement. Le paquet `.rpm` demande `rpmbuild`. Sur les distributions sans `libcrypt.so.1`, passez par la CI, qui construit les trois systèmes à chaque étiquette `v*`.
+```sh
+pnpm install
+pnpm dev:relay      # relais, port 8787
+pnpm dev:desktop    # application du PC
+pnpm dev:mobile     # application du téléphone
+pnpm dev:web        # site, http://localhost:3100
+```
 
-Avant de publier, définissez `NEXT_PUBLIC_SITE_URL` et `NEXT_PUBLIC_RELEASES_URL` pour le site. Sans cette dernière, le site n'affiche pas de bouton de téléchargement.
+### Installateurs et site
+
+À chaque étiquette `v*`, la CI construit les installateurs des trois systèmes, non signés. Le site https://autosec.ghom.fr est déployé par Vercel à chaque push sur `main`. Il lit `NEXT_PUBLIC_SITE_URL`, son adresse, et `NEXT_PUBLIC_RELEASES_URL` : sans cette dernière, il n'affiche pas de bouton de téléchargement.
 
 ### Publication sur npm
 
@@ -64,11 +98,9 @@ Un push sur `main` publie `@ghom/autosec` si les tests passent et si sa version 
 cd apps/relay && npm version patch --no-git-tag-version
 ```
 
-puis commit et push. La toute première version se publie à la main, car npm n'accepte de faire confiance à un workflow que pour un paquet existant :
+puis commit et push. npm fait confiance au workflow `ci.yml`, sans jeton à stocker. Cette autorisation, déjà en place, a été donnée avec :
 
 ```sh
-npm login
-cd apps/relay && pnpm pack --out relay.tgz && npm publish ./relay.tgz
 npm trust github @ghom/autosec --repo GhomKrosmonaute/autosec --file ci.yml --allow-publish
 ```
 

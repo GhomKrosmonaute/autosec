@@ -675,8 +675,8 @@ footer :focus-visible {
 footer ol {
   width: 100%;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 3rem;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 3rem 4rem;
   margin: 3rem 0;
   padding: 0;
   list-style: none;
@@ -698,14 +698,26 @@ footer li strong {
   margin-bottom: 0.3rem;
 }
 footer code {
-  display: table;
-  margin-top: 0.7rem;
+  display: block;
+  width: fit-content;
+  max-width: 100%;
+  box-sizing: border-box;
+  overflow-x: auto;
+  white-space: pre;
+  margin-top: 0.9rem;
   padding: 0.5rem 0.9rem;
   border-radius: 6px;
   background: var(--ink);
   font:
     1rem / 1.4 ui-monospace,
     monospace;
+}
+.path {
+  font-family: ui-monospace, monospace;
+  font-size: 0.95em;
+}
+footer a:not(.cta) {
+  color: inherit;
 }
 .small {
   margin-top: auto;
@@ -714,6 +726,9 @@ footer code {
 }
 
 @media (max-width: 60rem) {
+  footer ol {
+    grid-template-columns: minmax(0, 1fr);
+  }
   .hero-grid {
     grid-template-columns: minmax(0, 1fr);
     grid-template-areas: "pitch" "stage" "tamper";
@@ -770,7 +785,6 @@ footer code {
   }
   .watched dl,
   footer ol {
-    grid-template-columns: 1fr;
     gap: 1.8rem;
   }
   .day {

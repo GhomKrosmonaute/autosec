@@ -2,6 +2,7 @@ import { type EventPayload, generateKey, sealEvent } from "@autosec/protocol";
 import { Hero } from "../components/hero";
 import { Week } from "../components/week";
 
+const repo = "https://github.com/GhomKrosmonaute/autosec";
 /** Set once installers are published; until then the page explains how to build them. */
 const releases = process.env.NEXT_PUBLIC_RELEASES_URL;
 
@@ -233,22 +234,31 @@ export default function Page() {
         <h2>Prêt avant votre prochaine sortie</h2>
         <ol>
           <li>
+            <strong>Lancez le relais.</strong> Sur une machine toujours allumée, autre que le PC à surveiller,
+            avec Node 24 ou plus. Placez-le derrière HTTPS pour le joindre hors de chez vous.
+            <code>npx @ghom/autosec</code>
+          </li>
+          <li>
             <strong>Installez Autosec sur le PC.</strong>{" "}
             {releases ? (
-              "Choisissez la version de votre système."
+              "Choisissez la version de votre système, puis indiquez l'adresse du relais."
             ) : (
               <>
-                Pendant la bêta, vous fabriquez l'installateur depuis le code source :{" "}
-                <code>pnpm package</code>
+                Pendant la bêta, vous fabriquez l'installateur, avec Node 24 et pnpm 10. Il arrive dans{" "}
+                <span className="path">apps/desktop/dist</span>. Au lancement, indiquez l'adresse du relais.
+                <code>{`git clone ${repo}.git\ncd autosec\npnpm install\npnpm package`}</code>
               </>
             )}
           </li>
           <li>
-            <strong>Scannez le code affiché.</strong> Le téléphone et le PC partagent désormais une clé que
-            personne d'autre n'a.
+            <strong>Installez l'app sur le téléphone.</strong> Branchez-le en USB et lancez cette commande
+            dans le même dossier. Il faut Android Studio, ou un Mac avec Xcode en remplaçant{" "}
+            <span className="path">android</span> par <span className="path">ios</span>.
+            <code>pnpm --filter @autosec/mobile android</code>
           </li>
           <li>
-            <strong>Activez la surveillance.</strong> À la main, à heures fixes, ou chaque fois que vous
+            <strong>Scannez le code et activez la surveillance.</strong> Le téléphone et le PC partagent alors
+            une clé que personne d'autre n'a. La surveillance démarre à la main, à heures fixes, ou quand vous
             verrouillez l'écran.
           </li>
         </ol>
@@ -257,6 +267,9 @@ export default function Page() {
             Télécharger Autosec
           </a>
         )}
+        <p>
+          <a href={`${repo}#installer`}>Lire le guide complet sur GitHub</a>
+        </p>
         <p className="small">Ce site ne dépose aucun cookie et ne mesure pas votre visite.</p>
       </footer>
     </>
