@@ -3,8 +3,7 @@ import { Hero } from "../components/hero";
 import { Week } from "../components/week";
 
 const repo = "https://github.com/GhomKrosmonaute/autosec";
-/** Set once installers are published; until then the page explains how to build them. */
-const releases = process.env.NEXT_PUBLIC_RELEASES_URL;
+const download = (file: string) => `${repo}/releases/latest/download/${file}`;
 
 const WATCHED = [
   [
@@ -102,16 +101,22 @@ function sealedSample() {
   ).box;
 }
 
+function Downloads({ files }: { files: [system: string, file: string][] }) {
+  return (
+    <span className="downloads">
+      {files.map(([system, file]) => (
+        <a key={file} href={download(file)}>
+          {system}
+        </a>
+      ))}
+    </span>
+  );
+}
+
 export default function Page() {
   return (
     <>
-      <Hero
-        cta={
-          releases
-            ? { href: releases, label: "Télécharger Autosec" }
-            : { href: "#installer", label: "Installer Autosec" }
-        }
-      />
+      <Hero cta={{ href: "#installer", label: "Installer Autosec" }} />
       <main>
         <section className="watched">
           <h2>Ce qu'il remarque</h2>
@@ -234,27 +239,32 @@ export default function Page() {
         <h2>Prêt avant votre prochaine sortie</h2>
         <ol>
           <li>
-            <strong>Lancez le relais.</strong> Sur une machine toujours allumée, autre que le PC à surveiller,
-            avec Node 24 ou plus. Placez-le derrière HTTPS pour le joindre hors de chez vous.
-            <code>npx @ghom/autosec</code>
+            <strong>Installez Autosec sur le PC à surveiller.</strong> Windows prévient que l'éditeur est
+            inconnu : l'application n'est pas encore signée. La version macOS arrive.
+            <Downloads
+              files={[
+                ["Windows", "Autosec-win.exe"],
+                ["Linux", "Autosec-linux.AppImage"],
+                ["Debian, Ubuntu", "Autosec-linux.deb"],
+                ["Fedora", "Autosec-linux.rpm"],
+              ]}
+            />
           </li>
           <li>
-            <strong>Installez Autosec sur le PC.</strong>{" "}
-            {releases ? (
-              "Choisissez la version de votre système, puis indiquez l'adresse du relais."
-            ) : (
-              <>
-                Pendant la bêta, vous fabriquez l'installateur, avec Node 24 et pnpm 10. Il arrive dans{" "}
-                <span className="path">apps/desktop/dist</span>. Au lancement, indiquez l'adresse du relais.
-                <code>{`git clone ${repo}.git\ncd autosec\npnpm install\npnpm package`}</code>
-              </>
-            )}
+            <strong>Lancez le relais sur une autre machine.</strong> Elle doit rester allumée : c'est elle qui
+            vous prévient si le PC est coupé. Le relais affiche l'adresse à saisir dans Autosec.
+            <Downloads
+              files={[
+                ["Windows", "Autosec-relais-win.exe"],
+                ["Linux", "Autosec-relais-linux"],
+              ]}
+            />
           </li>
           <li>
-            <strong>Installez l'app sur le téléphone.</strong> Branchez-le en USB et lancez cette commande
-            dans le même dossier. Il faut Android Studio, ou un Mac avec Xcode en remplaçant{" "}
-            <span className="path">android</span> par <span className="path">ios</span>.
-            <code>pnpm --filter @autosec/mobile android</code>
+            <strong>Installez l'app sur le téléphone.</strong> Android demande d'autoriser l'installation
+            depuis le navigateur. Sur iPhone, il faut encore la compiler avec un Mac : le guide explique
+            comment.
+            <Downloads files={[["Android", "Autosec-android.apk"]]} />
           </li>
           <li>
             <strong>Scannez le code et activez la surveillance.</strong> Le téléphone et le PC partagent alors
@@ -262,13 +272,9 @@ export default function Page() {
             verrouillez l'écran.
           </li>
         </ol>
-        {releases && (
-          <a className="cta" href={releases}>
-            Télécharger Autosec
-          </a>
-        )}
         <p>
-          <a href={`${repo}#installer`}>Lire le guide complet sur GitHub</a>
+          Pour être prévenu hors de chez vous, le relais doit être joignable depuis Internet.{" "}
+          <a href={`${repo}#installer`}>Lire le guide complet</a>
         </p>
         <p className="small">Ce site ne dépose aucun cookie et ne mesure pas votre visite.</p>
       </footer>

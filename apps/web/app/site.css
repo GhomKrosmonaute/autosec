@@ -126,8 +126,7 @@ main > section {
   font-weight: 650;
   text-decoration: none;
 }
-.hero:not(.lit) .cta,
-footer .cta {
+.hero:not(.lit) .cta {
   background: var(--led);
   color: var(--ink);
 }
@@ -697,26 +696,24 @@ footer li strong {
   font: 700 1.35rem / 1.25 var(--font-display);
   margin-bottom: 0.3rem;
 }
-footer code {
-  display: block;
-  width: fit-content;
-  max-width: 100%;
-  box-sizing: border-box;
-  overflow-x: auto;
-  white-space: pre;
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
   margin-top: 0.9rem;
-  padding: 0.5rem 0.9rem;
+}
+.downloads a {
+  padding: 0.55rem 1rem;
   border-radius: 6px;
-  background: var(--ink);
-  font:
-    1rem / 1.4 ui-monospace,
-    monospace;
+  background: var(--led);
+  color: var(--ink);
+  font-weight: 700;
+  text-decoration: none;
 }
-.path {
-  font-family: ui-monospace, monospace;
-  font-size: 0.95em;
+.downloads a:hover {
+  filter: brightness(1.08);
 }
-footer a:not(.cta) {
+footer > p a {
   color: inherit;
 }
 .small {

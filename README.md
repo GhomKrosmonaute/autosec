@@ -14,24 +14,45 @@ Votre PC prévient votre téléphone quand quelqu'un l'allume, ouvre une session
 
 ## Installer
 
-Il faut trois choses : un relais, l'application du PC et celle du téléphone. Autosec est en bêta : seul le relais est publié prêt à l'emploi, les deux applications se fabriquent depuis ce dépôt.
+Rien d'autre à installer : ni Node, ni npm. Tous les fichiers sont sur la [page des versions](https://github.com/GhomKrosmonaute/autosec/releases/latest).
 
-### 1. Le relais
+|                        | Windows                                                                                            | macOS   | Linux                                                                                                                                                                                                                                                                                                 |
+| ---------------------- | -------------------------------------------------------------------------------------------------- | ------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| **1. PC à surveiller** | [.exe](https://github.com/GhomKrosmonaute/autosec/releases/latest/download/Autosec-win.exe)        | bientôt | [.AppImage](https://github.com/GhomKrosmonaute/autosec/releases/latest/download/Autosec-linux.AppImage), [.deb](https://github.com/GhomKrosmonaute/autosec/releases/latest/download/Autosec-linux.deb), [.rpm](https://github.com/GhomKrosmonaute/autosec/releases/latest/download/Autosec-linux.rpm) |
+| **2. Relais**          | [.exe](https://github.com/GhomKrosmonaute/autosec/releases/latest/download/Autosec-relais-win.exe) | bientôt | [x64](https://github.com/GhomKrosmonaute/autosec/releases/latest/download/Autosec-relais-linux)                                                                                                                                                                                                       |
 
-Sur une machine toujours allumée, autre que le PC surveillé, avec Node 24 ou plus :
+**3. Téléphone** : [Android](https://github.com/GhomKrosmonaute/autosec/releases/latest/download/Autosec-android.apk). Sur iPhone, l'app se compile avec un Mac, voir [Développer](#développer).
+
+### 1. Le PC à surveiller
+
+Les installateurs ne sont pas encore signés :
+
+- **Windows** : dans l'avertissement SmartScreen, choisissez « Informations complémentaires », puis « Exécuter quand même ».
+- **macOS** : après un premier essai refusé, ouvrez Réglages Système, « Confidentialité et sécurité », puis « Ouvrir quand même ».
+- **Linux** : pour l'AppImage, `chmod +x Autosec-linux.AppImage` avant de l'ouvrir.
+
+### 2. Le relais
+
+Lancez-le sur une autre machine, toujours allumée. C'est lui qui vous prévient si le PC est coupé. Il affiche l'adresse à saisir dans Autosec au premier lancement. Sur macOS et Linux, rendez d'abord le fichier exécutable, puis lancez-le dans un terminal :
+
+```sh
+chmod +x Autosec-relais-linux && ./Autosec-relais-linux
+```
+
+Pour recevoir des alertes hors de chez vous, donnez-lui une adresse publique en HTTPS, derrière un proxy (Caddy, nginx, Traefik…), et mettez `TRUST_PROXY=true`.
+
+Sur un serveur, deux autres façons de le lancer, la première avec Node 24 ou plus (elle convient aussi aux Mac Intel), la seconde depuis une copie de ce dépôt :
 
 ```sh
 npx @ghom/autosec
 ```
 
-Il écoute sur le port 8787 et garde sa base dans `./data`. Pour recevoir des alertes hors de chez vous, donnez-lui une adresse publique en HTTPS, derrière un proxy (Caddy, nginx, Traefik…), et mettez `TRUST_PROXY=true`.
-
-Avec Docker, depuis une copie de ce dépôt :
-
 ```sh
 docker build -f apps/relay/Dockerfile -t autosec-relay .
 docker run -d --restart unless-stopped -p 8787:8787 -v autosec:/data autosec-relay
 ```
+
+Il écoute sur le port 8787 et garde sa base dans `./data`.
 
 | Variable du relais      | Défaut                | Effet                                                                         |
 | ----------------------- | --------------------- | ----------------------------------------------------------------------------- |
@@ -43,29 +64,9 @@ docker run -d --restart unless-stopped -p 8787:8787 -v autosec:/data autosec-rel
 | `NTFY_URL`              | `https://ntfy.sh`     | Serveur ntfy                                                                  |
 | `EXPO_ACCESS_TOKEN`     | aucun                 | Jeton Expo, si votre projet l'exige                                           |
 
-### 2. L'application du PC
+### 3. Le téléphone
 
-Avec Node 24 ou plus et pnpm 10, sur le système du PC à surveiller :
-
-```sh
-git clone https://github.com/GhomKrosmonaute/autosec.git
-cd autosec
-pnpm install
-pnpm package
-```
-
-L'installateur arrive dans `apps/desktop/dist` : `.exe`, `.dmg`, ou `.deb`, `.rpm` et `.AppImage`. Il n'est pas signé, donc Windows et macOS afficheront un avertissement. Sous Linux, l'AppImage est créée en premier, sans outil supplémentaire. Le `.deb` et le `.rpm` demandent en plus `libcrypt.so.1` (sur Fedora : `sudo dnf install libxcrypt-compat`), et le `.rpm` demande `rpmbuild`. S'ils manquent, la commande se termine par une erreur, mais l'AppImage est utilisable.
-
-Au premier lancement, indiquez l'adresse du relais. Le téléphone doit pouvoir la joindre : jamais `localhost`.
-
-### 3. L'application du téléphone
-
-Téléphone branché en USB, débogage activé, dans le même dossier :
-
-```sh
-pnpm --filter @autosec/mobile android   # avec Android Studio
-pnpm --filter @autosec/mobile ios       # sur un Mac, avec Xcode
-```
+Ouvrez `Autosec-android.apk` sur le téléphone et autorisez l'installation depuis cette source.
 
 ### 4. Relier les deux
 
@@ -86,9 +87,28 @@ pnpm dev:mobile     # application du téléphone
 pnpm dev:web        # site, http://localhost:3100
 ```
 
-### Installateurs et site
+Avec Node 24 ou plus et pnpm 10, après `git clone https://github.com/GhomKrosmonaute/autosec.git`.
 
-À chaque étiquette `v*`, la CI construit les installateurs des trois systèmes, non signés. Le site https://autosec.ghom.fr est déployé par Vercel à chaque push sur `main`. Il lit `NEXT_PUBLIC_SITE_URL`, son adresse, et `NEXT_PUBLIC_RELEASES_URL` : sans cette dernière, il n'affiche pas de bouton de téléchargement.
+### Compiler
+
+```sh
+pnpm package                                  # installateur du PC, dans apps/desktop/dist
+pnpm --filter @ghom/autosec build:executable  # relais autonome, dans apps/relay/dist/bin (Node 26)
+pnpm --filter @autosec/mobile android         # app sur un téléphone branché, avec Android Studio
+pnpm --filter @autosec/mobile ios             # la même sur iPhone, sur un Mac avec Xcode
+```
+
+Sous Linux, le `.deb` et le `.rpm` demandent `libcrypt.so.1` (sur Fedora : `sudo dnf install libxcrypt-compat`), et le `.rpm` demande `rpmbuild`. L'AppImage est créée avant et n'en a pas besoin.
+
+### Publier une version
+
+```sh
+git tag v0.1.1 && git push origin v0.1.1
+```
+
+La CI construit tous les fichiers et les publie dans une version GitHub. Le site pointe toujours vers la dernière. L'APK est signé avec la clé des secrets `ANDROID_KEYSTORE_BASE64` et `ANDROID_KEYSTORE_PASSWORD` : gardez-en une copie, car sans elle les téléphones refuseront les mises à jour.
+
+Le site https://autosec.ghom.fr est déployé par Vercel à chaque push sur `main`. `NEXT_PUBLIC_SITE_URL` contient son adresse.
 
 ### Publication sur npm
 
