@@ -1,5 +1,5 @@
 {
-  "name": "autosec-relay",
+  "name": "@ghom/autosec",
   "version": "0.1.0",
   "description": "Relais auto-hébergé d'Autosec : transmet les alertes chiffrées de votre PC à votre téléphone.",
   "license": "UNLICENSED",

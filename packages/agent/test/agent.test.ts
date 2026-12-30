@@ -13,7 +13,7 @@ import {
   type StatePayload,
   sealCommand,
 } from "@autosec/protocol";
-import { buildServer } from "autosec-relay/server";
+import { buildServer } from "@ghom/autosec/server";
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
 import { WebSocket } from "ws";
 import { Agent, type Host } from "../src/agent";

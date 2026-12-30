@@ -1,9 +1,9 @@
-# autosec-relay
+# @ghom/autosec
 
 Relais d'Autosec, qui prévient votre téléphone quand on touche à votre PC. Il transmet les messages chiffrés entre les deux et envoie les notifications.
 
 ```sh
-npx autosec-relay
+npx @ghom/autosec
 ```
 
 Il faut Node 24 ou plus. Le relais écoute sur le port 8787 et garde sa base dans `./data`. Placez-le derrière HTTPS, sur une autre machine que le PC surveillé.

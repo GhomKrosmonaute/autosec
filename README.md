@@ -43,7 +43,7 @@ docker run -d -p 8787:8787 -v autosec:/data autosec-relay
 | `NTFY_URL`              | `https://ntfy.sh`     | Serveur ntfy                                                                  |
 | `EXPO_ACCESS_TOKEN`     | aucun                 | Jeton Expo, si votre projet l'exige                                           |
 
-Le relais existe aussi en paquet npm : `npx autosec-relay`.
+Le relais existe aussi en paquet npm : `npx @ghom/autosec`.
 
 ### Notifications
 
@@ -58,7 +58,7 @@ Avant de publier, définissez `NEXT_PUBLIC_SITE_URL` et `NEXT_PUBLIC_RELEASES_UR
 
 ### Publication sur npm
 
-Un push sur `main` publie `autosec-relay` si les tests passent et si sa version n'est pas encore sur npm. Pour sortir une version :
+Un push sur `main` publie `@ghom/autosec` si les tests passent et si sa version n'est pas encore sur npm. Pour sortir une version :
 
 ```sh
 cd apps/relay && npm version patch --no-git-tag-version
@@ -69,7 +69,7 @@ puis commit et push. La toute première version se publie à la main, car npm n'
 ```sh
 npm login
 cd apps/relay && pnpm pack --out relay.tgz && npm publish ./relay.tgz
-npm trust github autosec-relay --repo GhomKrosmonaute/autosec --file ci.yml --allow-publish
+npm trust github @ghom/autosec --repo GhomKrosmonaute/autosec --file ci.yml --allow-publish
 ```
 
 ## Fonctions

@@ -312,15 +312,15 @@ importers:
         specifier: 'catalog:'
         version: 4.6.7
     devDependencies:
+      '@ghom/autosec':
+        specifier: workspace:*
+        version: link:../../apps/relay
       '@types/node':
         specifier: 'catalog:'
         version: 26.6.12
       '@types/ws':
         specifier: 'catalog:'
         version: 8.18.2
-      autosec-relay:
-        specifier: workspace:*
-        version: link:../../apps/relay
       esbuild:
         specifier: 'catalog:'
         version: 0.28.2

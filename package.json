@@ -6,8 +6,8 @@
     "node": ">=24"
   },
   "scripts": {
-    "dev": "turbo run dev --filter=autosec-relay --filter=@autosec/desktop --filter=@autosec/web",
-    "dev:relay": "turbo run dev --filter=autosec-relay",
+    "dev": "turbo run dev --filter=@ghom/autosec --filter=@autosec/desktop --filter=@autosec/web",
+    "dev:relay": "turbo run dev --filter=@ghom/autosec",
     "dev:desktop": "turbo run dev --filter=@autosec/desktop",
     "dev:mobile": "pnpm --filter @autosec/mobile start",
     "dev:web": "turbo run dev --filter=@autosec/web",

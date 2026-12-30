@@ -3,7 +3,7 @@ FROM node:26-alpine AS build
 WORKDIR /repo
 RUN npm install -g pnpm@10.33.2
 COPY . .
-RUN pnpm install --frozen-lockfile --filter autosec-relay... && pnpm --filter autosec-relay build
+RUN pnpm install --frozen-lockfile --filter @ghom/autosec... && pnpm --filter @ghom/autosec build
 
 FROM node:26-alpine
 WORKDIR /app
