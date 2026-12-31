@@ -29,7 +29,7 @@ const START: Scene = {
   knownGpu: true,
   suspected: false,
   alerts: [],
-  hint: "",
+  hint: "Touchez le bouton, la clé USB, la prise ou la carte graphique.",
 };
 
 /** Follows what the real agent can and cannot see. */
@@ -168,6 +168,7 @@ export function Hero({ cta }: { cta: { href: string; label: string } }) {
 
 /** The drawing answers clicks too; keyboards and screen readers use the buttons, which do the same. */
 function Room({ s, act }: { s: Scene; act: (a: Action) => void }) {
+  const cable = s.plugged ? "M55 279 C55 400 90 424 154 410" : "M92 436 C112 446 124 414 154 410";
   return (
     <svg className="room" viewBox="0 0 500 470" aria-hidden="true">
       <rect className="desk" x="0" y="446" width="500" height="16" rx="3" />
@@ -176,15 +177,14 @@ function Room({ s, act }: { s: Scene; act: (a: Action) => void }) {
         <rect className="socket" x="26" y="250" width="58" height="58" rx="9" />
         <circle className="hole" cx="45" cy="279" r="4.5" />
         <circle className="hole" cx="65" cy="279" r="4.5" />
-        <path
-          className="cable"
-          d={s.plugged ? "M55 279 C55 400 90 424 154 410" : "M92 436 C112 446 124 414 154 410"}
-        />
+        <path className="cable" d={cable} />
         {s.plugged ? (
           <rect className="plug" x="37" y="264" width="36" height="30" rx="7" />
         ) : (
           <rect className="plug" x="62" y="421" width="34" height="24" rx="6" />
         )}
+        <rect className="reach" x="10" y="234" width="90" height="90" />
+        <path className="reach line" d={cable} />
       </g>
 
       <g transform="translate(-42 0)">
@@ -205,6 +205,7 @@ function Room({ s, act }: { s: Scene; act: (a: Action) => void }) {
           <rect className="card" x="216" y="240" width="126" height="40" rx="5" />
           <circle cx="248" cy="260" r="13" />
           <circle cx="308" cy="260" r="13" />
+          <rect className="reach" x="208" y="218" width="144" height="84" />
         </g>
         <rect className="drive" x="220" y="314" width="70" height="40" rx="4" />
 
@@ -212,16 +213,17 @@ function Room({ s, act }: { s: Scene; act: (a: Action) => void }) {
           <circle className="halo" cx="226" cy="112" r="28" />
           <circle className="power" cx="226" cy="112" r="17" />
           <path className="glyph" d="M226 103v8M220.500 107a7.500 7.500 0 1 0 11 0" />
+          <rect className="reach" x="176" y="68" width="84" height="84" />
         </g>
         <g className="hot" onClick={() => act("usb")}>
           <rect className="port" x="276" y="106" width="25" height="11" rx="2" />
           <rect className="port" x="312" y="106" width="25" height="11" rx="2" />
-          <rect x="268" y="84" width="78" height="52" fill="transparent" />
           <g className={`stick ${s.usb ? "in" : ""}`}>
             <rect className="tip" x="279" y="109" width="19" height="16" />
             <rect className="body" x="275" y="123" width="27" height="42" rx="5" />
             <rect className="collar" x="275" y="123" width="27" height="7" rx="2" />
           </g>
+          <rect className="reach" x="260" y="36" width="116" height="114" />
         </g>
       </g>
     </svg>
